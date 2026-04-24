@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+    <test verbose="2" preserve-order="true" name="C:/Users/MohitV/Desktop/Ecommerce-API-Testing/src/test">
+        <classes>
+            <class name="com.nitjsr.apitests.tests.AuthServiceTest">
+                <methods>
+                    <include name="testRegisterCustomer_Success"/>
+                    <include name="testRegisterCustomer_DuplicateEmail"/>
+                    <include name="testRegisterCustomer_InvalidEmail"/>
+                    <include name="testRegisterCustomer_EmptyFullName"/>
+                    <include name="testRegisterCustomer_ShortPassword"/>
+                    <include name="testRegisterSeller_Success"/>
+                    <include name="testRegisterSeller_DuplicateEmail"/>
+                    <include name="testRegisterSeller_MissingCompanyName"/>
+                    <include name="testLogin_CustomerSuccess"/>
+                    <include name="testLogin_SellerSuccess"/>
+                    <include name="testLogin_InvalidPassword"/>
+                    <include name="testLogin_NonExistentUser"/>
+                    <include name="testLogin_EmptyCredentials"/>
+                    <include name="testGetMe_Success"/>
+                    <include name="testGetMe_NoToken"/>
+                    <include name="testGetMe_InvalidToken"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.CartServiceTest">
+                <methods>
+                    <include name="testGetCart_Empty"/>
+                    <include name="testGetCart_CustomerNotFound"/>
+                    <include name="testAddToCart_Success"/>
+                    <include name="testAddToCart_SecondItem"/>
+                    <include name="testAddToCart_ZeroQuantity"/>
+                    <include name="testAddToCart_NegativeQuantity"/>
+                    <include name="testAddToCart_NullProductId"/>
+                    <include name="testAddToCart_CustomerNotFound"/>
+                    <include name="testAddToCart_ProductNotFound"/>
+                    <include name="testUpdateCartItem_Success"/>
+                    <include name="testUpdateCartItem_ZeroQuantity"/>
+                    <include name="testUpdateCartItem_CustomerNotFound"/>
+                    <include name="testUpdateCartItem_ProductNotInCart"/>
+                    <include name="testRemoveCartItem_Success"/>
+                    <include name="testRemoveCartItem_CustomerNotFound"/>
+                    <include name="testRemoveCartItem_ProductNotInCart"/>
+                    <include name="testClearCart_Success"/>
+                    <include name="testClearCart_CustomerNotFound"/>
+                    <include name="testClearCart_AlreadyEmpty"/>
+                    <include name="testGetCart_AfterClear"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.CustomerOrderServiceTest">
+                <methods>
+                    <include name="testPlaceOrder_Success"/>
+                    <include name="testPlaceOrder_MultipleItems"/>
+                    <include name="testPlaceOrder_EmptyItems"/>
+                    <include name="testPlaceOrder_NullSellerId"/>
+                    <include name="testPlaceOrder_CustomerNotFound"/>
+                    <include name="testPlaceOrder_SellerNotFound"/>
+                    <include name="testPlaceOrder_ProductNotFound"/>
+                    <include name="testPlaceOrder_ZeroQuantity"/>
+                    <include name="testPlaceOrder_NegativeQuantity"/>
+                    <include name="testGetOrder_Success"/>
+                    <include name="testGetOrder_CustomerNotFound"/>
+                    <include name="testGetOrder_OrderNotFound"/>
+                    <include name="testGetOrder_WrongCustomer"/>
+                    <include name="testGetAllOrders_Success"/>
+                    <include name="testGetAllOrders_NoOrders"/>
+                    <include name="testGetAllOrders_CustomerNotFound"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.CustomerServiceTest">
+                <methods>
+                    <include name="testCreateCustomer_Success"/>
+                    <include name="testCreateCustomer_DuplicateEmail"/>
+                    <include name="testCreateCustomer_EmptyFullName"/>
+                    <include name="testCreateCustomer_InvalidEmail"/>
+                    <include name="testCreateCustomer_MissingCity"/>
+                    <include name="testCreateCustomer_FullNameTooLong"/>
+                    <include name="testGetCustomer_Success"/>
+                    <include name="testGetCustomer_NotFound"/>
+                    <include name="testGetCustomer_InvalidIdFormat"/>
+                    <include name="testSearchCustomers_WithKeyword"/>
+                    <include name="testSearchCustomers_NoKeyword"/>
+                    <include name="testSearchCustomers_NoMatch"/>
+                    <include name="testSearchCustomers_ByEmail"/>
+                    <include name="testSearchCustomers_ByCity"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.E2EFlowTest">
+                <methods>
+                    <include name="step1a_RegisterCustomer"/>
+                    <include name="step1b_RegisterSeller"/>
+                    <include name="step2a_CustomerLogin"/>
+                    <include name="step2b_SellerLogin"/>
+                    <include name="step3a_CreateProduct1"/>
+                    <include name="step3b_CreateProduct2"/>
+                    <include name="step3c_CreateProduct3"/>
+                    <include name="step5b_ViewProductDetails"/>
+                    <include name="step6c_ViewCart"/>
+                    <include name="step7_PlaceOrder"/>
+                    <include name="step8a_ViewOrderDetails"/>
+                    <include name="step8b_ViewAllOrders"/>
+                    <include name="step9_VerifyCustomerProfile"/>
+                    <include name="step10_ClearCart"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.InventoryServiceTest">
+                <methods>
+                    <include name="testAddInventory_Success"/>
+                    <include name="testAddInventory_ZeroQuantity"/>
+                    <include name="testAddInventory_LowStock"/>
+                    <include name="testAddInventory_SellerNotFound"/>
+                    <include name="testAddInventory_MissingProductId"/>
+                    <include name="testUpdateInventory_Success"/>
+                    <include name="testUpdateInventory_SellerNotFound"/>
+                    <include name="testUpdateInventory_ProductNotFound"/>
+                    <include name="testGetSellerInventory_Success"/>
+                    <include name="testGetSellerInventory_SellerNotFound"/>
+                    <include name="testGetInventorySummary_Success"/>
+                    <include name="testGetInventorySummary_ProductNotFound"/>
+                    <include name="testReserveStock_Success"/>
+                    <include name="testReserveStock_InvalidQuantity"/>
+                    <include name="testReserveStock_ExceedsAvailable"/>
+                    <include name="testReserveStock_ProductNotFound"/>
+                    <include name="testReserveStock_MissingSellerId"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.OrderServiceTest">
+                <methods>
+                    <include name="testCreateOrder_Success"/>
+                    <include name="testCreateOrder_MultipleItems"/>
+                    <include name="testCreateOrder_EmptyItems"/>
+                    <include name="testCreateOrder_NullCustomerId"/>
+                    <include name="testCreateOrder_NullSellerId"/>
+                    <include name="testCreateOrder_CustomerNotFound"/>
+                    <include name="testCreateOrder_SellerNotFound"/>
+                    <include name="testCreateOrder_ProductNotFound"/>
+                    <include name="testCreateOrder_ZeroQuantity"/>
+                    <include name="testGetOrder_Success"/>
+                    <include name="testGetOrder_NotFound"/>
+                    <include name="testGetOrder_InvalidIdFormat"/>
+                    <include name="testGetOrdersByCustomer_Success"/>
+                    <include name="testGetOrdersByCustomer_NoOrders"/>
+                    <include name="testGetOrdersByCustomer_CustomerNotFound"/>
+                    <include name="testGetOrdersByCustomer_MissingCustomerId"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.ProductServiceTest">
+                <methods>
+                    <include name="testCreateProduct_Success"/>
+                    <include name="testCreateProduct_ZeroQuantity"/>
+                    <include name="testCreateProduct_HighPrice"/>
+                    <include name="testGetProduct_Success"/>
+                    <include name="testGetProduct_NotFound"/>
+                    <include name="testGetProduct_InvalidIdFormat"/>
+                    <include name="testGetCatalogProduct_Success"/>
+                    <include name="testGetCatalogProduct_NotFound"/>
+                    <include name="testSearchProducts_WithQuery"/>
+                    <include name="testSearchProducts_NoFilters"/>
+                    <include name="testSearchProducts_ByCategory"/>
+                    <include name="testSearchProducts_ByBrand"/>
+                    <include name="testSearchProducts_ByPriceRange"/>
+                    <include name="testSearchProducts_InStockOnly"/>
+                    <include name="testSearchProducts_MultipleFilters"/>
+                    <include name="testSearchProducts_NoMatch"/>
+                </methods>
+            </class>
+            <class name="com.nitjsr.apitests.tests.SellerServiceTest">
+                <methods>
+                    <include name="testCreateSeller_Success"/>
+                    <include name="testCreateSeller_DuplicateEmail"/>
+                    <include name="testCreateSeller_EmptySellerName"/>
+                    <include name="testCreateSeller_InvalidEmail"/>
+                    <include name="testCreateSeller_MissingCompanyName"/>
+                    <include name="testCreateSeller_SellerNameTooLong"/>
+                    <include name="testGetSeller_Success"/>
+                    <include name="testGetSeller_NotFound"/>
+                    <include name="testGetSeller_InvalidIdFormat"/>
+                    <include name="testGetAllSellers_Success"/>
+                    <include name="testAddProductToSeller_Success"/>
+                    <include name="testAddProductToSeller_SellerNotFound"/>
+                    <include name="testAddProductToSeller_MissingProductName"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

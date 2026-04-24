@@ -1,0 +1,1703 @@
+%=====================================================================
+%  MCA Final Year Project Report
+%  Author : Mohit  (Regd. No. 2023PGCSCA046)
+%  Title  : API Testing Framework for E-commerce Microservices Platform
+%           Using RestAssured and TestNG
+%  Compile: pdflatex 2023PGCSCA046_final_year_report.tex  (run twice for ToC)
+%
+%  Required file in the same folder:
+%     nitjsrlogo.png   (used as watermark on all pages except first two)
+%=====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+%---------------- Packages ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{eso-pic}
+\usepackage{transparent}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{microtype}
+\usepackage{url}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=black,
+    pdftitle={API Testing Framework for E-commerce Microservices Platform Using RestAssured and TestNG},
+    pdfauthor={Mohit}
+}
+
+\onehalfspacing
+
+%---------------- Listings style ----------------
+\definecolor{codegray}{rgb}{0.95,0.95,0.95}
+\definecolor{codekw}{rgb}{0.13,0.13,0.70}
+\definecolor{codecm}{rgb}{0.25,0.50,0.25}
+\definecolor{codest}{rgb}{0.60,0.15,0.15}
+
+\lstdefinestyle{javaStyle}{
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{codekw}\bfseries,
+    commentstyle=\color{codecm}\itshape,
+    stringstyle=\color{codest},
+    numbers=left, numberstyle=\tiny\color{gray}, numbersep=7pt,
+    breaklines=true, breakatwhitespace=true,
+    showstringspaces=false, frame=single, framesep=4pt,
+    captionpos=b, tabsize=2, language=Java
+}
+\lstdefinestyle{propStyle}{
+    backgroundcolor=\color{codegray},
+    basicstyle=\ttfamily\footnotesize,
+    numbers=left, numberstyle=\tiny\color{gray},
+    breaklines=true, showstringspaces=false,
+    frame=single, framesep=4pt, captionpos=b, tabsize=2
+}
+\lstset{style=javaStyle}
+
+%---------------- Chapter / Section spacing ----------------
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries}{\chaptertitlename\ \thechapter}{14pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-20pt}{20pt}
+
+%---------------- Watermark ----------------
+\newcounter{wmpage}
+\AddToShipoutPictureBG{%
+  \stepcounter{wmpage}%
+  \ifnum\value{wmpage}>2\relax
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[opacity=0.08,inner sep=0pt] at (current page.center)
+        {\includegraphics[width=0.55\paperwidth,keepaspectratio]{nitjsrlogo.png}};
+    \end{tikzpicture}%
+  \fi
+}
+
+%---------------- Header / Footer ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\small\itshape API Testing -- E-commerce Microservices}
+\fancyhead[R]{\small\itshape NIT Jamshedpur}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+%=====================================================================
+\begin{document}
+
+%========================= TITLE PAGE ========================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+{\LARGE\bfseries API Testing Framework for E-commerce \\[4pt]
+Microservices Platform Using RestAssured and TestNG\par}
+\vspace{1.2cm}
+{\large A project report submitted in partial fulfillment of the requirement\\
+for the award of the degree of\par}
+\vspace{0.4cm}
+{\Large\bfseries Master of Computer Applications\par}
+\vspace{0.6cm}
+{\large by\par}
+\vspace{0.4cm}
+{\Large\bfseries Mohit\par}
+{\large (Regd. No. -- 2023PGCSCA046)\par}
+\vspace{0.8cm}
+{\large Under the supervision of\par}
+\vspace{0.5cm}
+\begin{tabular}{cc}
+\textbf{\large Dr.\ D.A.\ Khan} & \textbf{\large Ms.\ Parveen Eruvanti} \\
+(Internal Supervisor) & (External Supervisor) \\
+NIT Jamshedpur & EPAM Systems, Hyderabad \\
+\end{tabular}
+\vspace{1.2cm}
+\includegraphics[width=0.25\textwidth]{nitjsrlogo.png}\par
+\vspace{0.6cm}
+{\large Department of Computer Science and Engineering\par}
+{\Large\bfseries National Institute of Technology Jamshedpur\par}
+{\large Jamshedpur -- 831014, Jharkhand, India\par}
+{\large April, 2026\par}
+\end{center}
+\end{titlepage}
+
+%========================= DECLARATION =========================
+\thispagestyle{plain}
+\chapter*{DECLARATION}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I hereby declare that the work presented in this report entitled
+\textbf{``API Testing Framework for E-commerce Microservices Platform
+Using RestAssured and TestNG''}, submitted towards the requirements of
+project work for partial fulfillment of the Master of Computer
+Applications degree, is an original work carried out by me under the
+guidance of my supervisors. The report has not formed the basis for the
+award of any other degree, associateship, fellowship, or similar titles
+elsewhere. Wherever I have used materials such as data, theoretical
+analysis, code patterns, documentation references, or technical concepts
+from other sources, I have given due credit by citing the source.
+
+\vspace{2cm}
+\noindent
+\begin{tabular}{@{}p{0.55\textwidth}p{0.4\textwidth}@{}}
+\textbf{Signature:} \underline{\hspace{5cm}} & \\[1.2em]
+\textbf{Name:} Mohit & \\[0.6em]
+\textbf{Regd. No.:} 2023PGCSCA046 & \\[0.6em]
+\textbf{Department:} Computer Science and Engineering & \\[0.6em]
+\textbf{Institute:} NIT Jamshedpur & \\[1.2em]
+\textbf{Place:} Hyderabad & \textbf{Date:} 20 April 2026 \\
+\end{tabular}
+\newpage
+
+%========================= CERTIFICATE =========================
+\chapter*{CERTIFICATE}
+\addcontentsline{toc}{chapter}{Certificate}
+\begin{center}
+\includegraphics[width=0.18\textwidth]{nitjsrlogo.png}\\[4pt]
+\textbf{\large NATIONAL INSTITUTE OF TECHNOLOGY JAMSHEDPUR}\\
+(An Institution of National Importance under MoE, Government of India)\\
+\textit{Department of Computer Science and Engineering}
+\end{center}
+\vspace{0.5cm}
+
+This is to certify that the project report entitled
+\textbf{``API Testing Framework for E-commerce Microservices Platform
+Using RestAssured and TestNG''}, submitted by \textbf{Mohit}
+(Reg.\ No.: \textbf{2023PGCSCA046}) towards partial fulfillment of the
+requirements for the award of the degree of \textbf{Master of Computer
+Applications}, is a bonafide work carried out under the supervision and
+guidance of the undersigned and \textbf{Ms.\ Parveen Eruvanti} of
+\textbf{EPAM Systems, Hyderabad}. The original work has been carried out
+at EPAM Systems, Hyderabad, during the internship period from
+\textbf{05 January 2026 to 05 June 2026}.
+
+\vspace{2.5cm}
+\noindent
+\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+\underline{\hspace{6cm}} & \underline{\hspace{6cm}} \\
+\textbf{Dr.\ D.A.\ Khan} & \textbf{Head of the Department} \\
+Internal Supervisor & Department of CSE \\
+Department of CSE & NIT Jamshedpur \\
+NIT Jamshedpur & \\
+\end{tabular}
+\newpage
+
+%========================= ACKNOWLEDGEMENT =========================
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+It gives me immense pleasure to express my deep sense of gratitude to my
+internal supervisor \textbf{Dr.\ D.A.\ Khan}, Department of Computer
+Science and Engineering, NIT Jamshedpur, for his valuable guidance,
+constant motivation, and ever-cooperating attitude that enabled me in
+bringing up this report in its present form.
+
+I extend my sincere thanks to my external supervisor
+\textbf{Ms.\ Parveen Eruvanti}, EPAM Systems, Hyderabad, for providing
+continuous technical mentorship, industry-grade feedback, and practical
+insights throughout my internship at EPAM. Her guidance on quality
+engineering practices and API testing strategies has been invaluable in
+shaping this project.
+
+My heartfelt gratitude also goes to the Head of the Department of Computer
+Science and Engineering, NIT Jamshedpur, for providing me with the
+opportunity to avail the excellent academic facilities and infrastructure.
+I am equally thankful to all other faculty members and non-teaching staff
+of the Department for their guidance and support.
+
+I am also thankful to my batch-mates who encouraged me throughout this
+work and to all my family members whose love, affection, blessings, and
+patience motivated me to carry out this project successfully. Finally, I
+thank the Almighty for giving me the will-power and strength to make
+this happen.
+
+\vspace{1.5cm}
+\hfill\textbf{Mohit}\\
+\hfill Regd. No.: 2023PGCSCA046\\
+\hfill Dept. of Computer Science and Engineering\\
+\hfill NIT Jamshedpur
+\newpage
+
+%========================= PREFACE =========================
+\chapter*{PREFACE}
+\addcontentsline{toc}{chapter}{Preface}
+
+API testing is a type of software testing that validates application
+programming interfaces directly, and as part of integration testing,
+to determine whether they meet expectations for functionality, reliability,
+performance, and security. In a microservices architecture, where individual
+services communicate exclusively through REST APIs, the correctness of every
+API endpoint directly determines the correctness of the entire distributed
+system. A single broken contract can cascade across multiple downstream
+services and disrupt complete business workflows.
+
+This report documents the complete design, implementation, and results of an
+\emph{API Testing Framework for the E-commerce Distributed Microservices
+Platform}, developed as the final-year project of the Master of Computer
+Applications programme during my internship at EPAM Systems, Hyderabad, from
+05 January 2026 to 05 June 2026. The system under test is a Spring Boot and
+Spring Cloud based microservices backend comprising eight services: Auth
+Service, Customer Service, Product Service, Seller Service, Inventory Service,
+Cart Service, Order Service, and an API Gateway. Using Java, RestAssured, and
+TestNG, the framework provides \textbf{142 automated test cases} organized
+across nine independent test suites covering unit-level API tests as well as
+a complete end-to-end business purchase flow.
+
+The chapters are organized to guide the reader from the problem context,
+through framework analysis and design, to implementation details, test
+results, and future directions.
+\newpage
+
+%========================= ABSTRACT =========================
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This project presents the design and implementation of an
+\textbf{API Testing Framework} for an E-commerce Microservices Platform.
+The system under test is a cloud-native backend built using Java, Spring Boot,
+Spring Cloud, JWT-based authentication, OpenFeign inter-service communication,
+a Eureka service registry, and a Spring Cloud API Gateway. The testing
+framework itself is developed entirely in \textbf{Java} using
+\textbf{RestAssured} for HTTP request/response automation and \textbf{TestNG}
+for test orchestration, with Apache Maven as the build and execution engine.
+
+The framework is modular, reusable, and extensible. A central
+\texttt{BaseTest} abstract class provides helper methods for all HTTP verbs
+(\texttt{GET}, \texttt{POST}, \texttt{PUT}, \texttt{DELETE}), with and without
+Bearer-token authentication. A \texttt{TestConfig} class manages RestAssured
+initialization, request/response specification builders, and property-driven
+base URL configuration. Strongly-typed POJO model classes with Lombok builders
+are provided for every request and response payload across all service domains,
+making test code readable, maintainable, and type-safe.
+
+Nine test classes cover the complete API surface of the platform:
+\textit{AuthServiceTest} (16 tests),
+\textit{CustomerServiceTest} (14 tests),
+\textit{SellerServiceTest} (13 tests),
+\textit{ProductServiceTest} (16 tests),
+\textit{InventoryServiceTest} (17 tests),
+\textit{CartServiceTest} (20 tests),
+\textit{OrderServiceTest} (16 tests),
+\textit{CustomerOrderServiceTest} (16 tests), and
+\textit{E2EFlowTest} (14 steps).
+In total the suite contains \textbf{142 test methods} defined in a TestNG XML
+suite that controls execution order and dependency chains. The end-to-end
+test simulates a complete user journey from registration through product
+creation, cart management, order placement, and order verification, exercising
+all seven business services in sequence. The framework targets the API Gateway
+at \texttt{http://localhost:8080}, mirroring real-world client behaviour.
+\newpage
+
+%========================= TABLE OF CONTENTS =========================
+\pagenumbering{roman}
+\setcounter{page}{1}
+\tableofcontents
+\newpage
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\newpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+\newpage
+
+%========================= BEGIN NUMBERED PAGES =========================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ================================================================
+\chapter{INTRODUCTION}
+
+\section{Introduction to the Topic}
+Modern software systems built on microservices architecture expose their
+functionality exclusively through REST APIs. Each microservice publishes an
+HTTP interface consumed both by other services internally (via inter-service
+communication) and by external clients through an API Gateway. In such
+distributed architectures, the correctness of each individual API endpoint is
+a critical quality gate: a defect in one service's contract can cascade through
+downstream services and break entire business workflows.
+
+API testing -- the practice of directly validating REST endpoints, independent
+of any graphical user interface -- has become the most efficient form of
+automated regression testing for microservices-based systems. Tools such as
+\textbf{RestAssured} provide a Java-native DSL that lets developers write
+expressive, type-safe HTTP test code executing against live service instances.
+When combined with the \textbf{TestNG} test management framework, these tests
+can be organized into ordered, prioritized, and dependency-aware suites that
+mirror real business flows.
+
+This project builds a complete, production-grade API testing framework for an
+E-commerce Microservices Platform. The system under test consists of eight
+independently deployable Spring Boot services orchestrated behind a Spring
+Cloud API Gateway. The framework covers \textbf{9 service domains} with
+\textbf{142 test cases}, including negative/boundary tests and a 14-step
+end-to-end flow test that exercises the complete customer purchase journey.
+
+\section{Motivation}
+Testing a microservices backend manually using tools such as Postman is neither
+scalable nor reproducible. As the number of endpoints grows -- this project
+covers more than 31 distinct REST endpoints across 8 services -- manual
+regression testing becomes prohibitively expensive with every code change.
+An automated API testing suite provides:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Repeatability.} The same test cases execute identically on
+          every run, catching regressions introduced by refactoring.
+    \item \textbf{Speed.} Hundreds of HTTP calls are validated in minutes,
+          reducing feedback cycles significantly.
+    \item \textbf{Coverage.} Both happy-path and negative/boundary scenarios
+          are exercised systematically, including error codes 400, 401, 403,
+          404, and 409.
+    \item \textbf{Living Documentation.} Test code documents the expected API
+          contract more accurately than static specification documents.
+    \item \textbf{Confidence.} Developers can refactor services or update
+          business logic with confidence that regressions are caught
+          immediately.
+\end{itemize}
+
+The motivation behind this project is to apply industry-standard API testing
+practices to a realistic microservices backend using the Java ecosystem
+toolchain (\textbf{RestAssured + TestNG + Maven}) widely adopted in enterprise
+software quality engineering -- a practice central to EPAM Systems' quality
+engineering discipline.
+
+\section{Objective of the Work}
+The major objectives of this project are:
+\begin{enumerate}[leftmargin=*]
+    \item To design and implement a modular, reusable API testing framework
+          targeting an E-commerce Microservices Platform.
+    \item To provide a \texttt{BaseTest} superclass and \texttt{TestConfig}
+          utility that eliminate boilerplate from individual test classes.
+    \item To create strongly-typed POJO model classes (request and response)
+          for all service domains using Lombok builders.
+    \item To implement comprehensive positive and negative test cases for each
+          of the nine service domains.
+    \item To validate all REST endpoints for correct HTTP status codes, response
+          body fields, and business rule enforcement.
+    \item To implement an end-to-end (\texttt{E2EFlowTest}) test simulating a
+          complete customer purchase journey through the platform.
+    \item To organize tests into an ordered, dependency-aware TestNG XML suite
+          that mirrors real-world usage sequences.
+    \item To configure the framework via an external \texttt{config.properties}
+          file supporting environment-specific base URLs.
+    \item To produce reproducible test reports using Maven Surefire and TestNG
+          HTML/XML reporting.
+    \item To validate the framework against the live microservices platform
+          and document all observed test results.
+\end{enumerate}
+
+\section{Overview of the Organization}
+\textbf{EPAM Systems} is a leading global product engineering, digital
+platform engineering, and digital product design firm. Founded in 1993 and
+headquartered in Newtown, Pennsylvania, USA, EPAM has a significant
+development center in \textbf{Hyderabad, India}. The company specializes in
+software engineering services, cloud transformation, data and analytics, and
+AI-based digital solutions for enterprises across finance, retail, healthcare,
+travel, and media verticals. EPAM maintains a strong Quality Engineering (QE)
+practice employing tools such as RestAssured, TestNG, Selenium, and Cucumber.
+During this internship the work was carried out at the Hyderabad office under
+the guidance of the external supervisor \textbf{Ms.\ Parveen Eruvanti}.
+
+\section{Overview of the Project Environment}
+The testing framework is developed as a Maven-based Java project. The system
+under test is the E-commerce Microservices Platform running locally, with the
+API Gateway exposed at \texttt{http://localhost:8080}. The environment
+includes:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Programming Language:} Java~17
+    \item \textbf{Testing Framework:} TestNG~7.x
+    \item \textbf{API Testing Library:} RestAssured~5.x
+    \item \textbf{Build Tool:} Apache Maven~3.9+
+    \item \textbf{Model Utilities:} Lombok (builder, getter, setter generation)
+    \item \textbf{Assertion Library:} Hamcrest Matchers (bundled with RestAssured)
+    \item \textbf{Report Generation:} Maven Surefire Plugin, TestNG HTML/XML
+    \item \textbf{IDE:} IntelliJ IDEA
+    \item \textbf{OS:} Windows~11
+\end{itemize}
+
+\noindent The project workspace is organized as follows:
+\begin{itemize}[leftmargin=*]
+    \item \texttt{src/test/java/com/nitjsr/apitests/base/} -- \texttt{BaseTest.java}
+    \item \texttt{src/test/java/com/nitjsr/apitests/config/} -- \texttt{TestConfig.java}
+    \item \texttt{src/test/java/com/nitjsr/apitests/listeners/} -- TestNG event listeners
+    \item \texttt{src/test/java/com/nitjsr/apitests/models/} -- Request/response POJOs
+          (sub-packages: \texttt{auth}, \texttt{cart}, \texttt{customer},
+          \texttt{inventory}, \texttt{order}, \texttt{product}, \texttt{seller})
+    \item \texttt{src/test/java/com/nitjsr/apitests/tests/} -- Nine test classes
+    \item \texttt{src/test/java/com/nitjsr/apitests/utils/} -- Shared test utilities
+    \item \texttt{src/test/resources/config.properties} -- Environment configuration
+    \item \texttt{testng.xml} -- Master TestNG suite definition
+    \item \texttt{target/surefire-reports/} -- Generated HTML/XML test reports
+\end{itemize}
+
+\section{System Under Test}
+The system under test is the \emph{E-commerce Distributed Microservices
+Platform}. All requests enter through the API Gateway. Table~\ref{tab:sut}
+lists each service and its base path.
+
+\begin{table}[ht]
+\centering
+\caption{Services and Gateway Paths of the System Under Test}
+\label{tab:sut}
+\begin{tabular}{@{}p{4.2cm}p{4cm}p{5.3cm}@{}}
+\toprule
+\textbf{Service} & \textbf{Gateway Base Path} & \textbf{Primary Responsibility} \\
+\midrule
+Auth Service          & \texttt{/auth/**}                     & Registration, login, JWT \\
+Customer Service      & \texttt{/customers/**}                & Customer profiles, search \\
+Cart Service          & \texttt{/customers/\{id\}/cart/**}    & Cart management \\
+Product Service       & \texttt{/products/**}                 & Product catalog and search \\
+Seller Service        & \texttt{/sellers/**}                  & Seller profiles \\
+Inventory Service     & \texttt{/inventory/**}                & Stock management, reservations \\
+Order Service         & \texttt{/orders/**}                   & Order creation and retrieval \\
+Customer-Order Svc.   & \texttt{/customers/\{id\}/orders/**}  & Customer-facing order API \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Outline of the Chapters}
+Chapter~2 surveys existing API testing tools and justifies the selection of
+RestAssured and TestNG. Chapter~3 analyses the testing requirements and
+presents the Software Requirements Specification (SRS). Chapter~4 presents
+the design of the framework. Chapter~5 describes the implementation of each
+test class with code excerpts and test-case tables. Chapter~6 concludes the
+report and outlines future enhancements.
+
+% ================================================================
+\chapter{STUDY ON EXISTING SYSTEMS}
+
+\section{Overview of API Testing Tools}
+Several tools and frameworks are available for automated API testing. This
+chapter surveys the most commonly used ones and justifies the selection made
+for this project.
+
+\subsection{Postman / Newman}
+Postman is a graphical API client widely used for ad-hoc API exploration and
+basic automated testing via \textit{collections}. Newman is the CLI runner for
+Postman collections. While Postman is excellent for manual testing, it has
+significant limitations for large-scale automation:
+\begin{itemize}[leftmargin=*]
+    \item Test logic is written in JavaScript inside a proprietary GUI, making
+          version control and code review cumbersome.
+    \item Collection parameterization and complex dependency chains (e.g.,
+          extracting a JWT from login and passing it to fifty subsequent calls)
+          are difficult to manage cleanly.
+    \item IDE support, refactoring, and type safety are absent.
+\end{itemize}
+
+\subsection{Karate DSL}
+Karate is a BDD-style API testing framework where tests are written in a
+\texttt{.feature} file format combining API calls and assertions. It is easy
+for non-programmers to read but lacks the full expressive power and tooling
+support of a compiled Java environment for complex scenarios.
+
+\subsection{JMeter}
+Apache JMeter is primarily a performance and load testing tool. Its XML-based
+test plans are difficult to write and maintain, and it is not the industry
+standard for functional API regression testing.
+
+\subsection{RestAssured}
+RestAssured is a Java library providing a fluent DSL for REST API testing.
+Its key strengths make it the industry standard for Java-based API automation:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Java-native} -- benefits from full IDE support, type safety,
+          refactoring tools, and the complete Java standard library.
+    \item \textbf{BDD-style syntax} -- \texttt{given().spec(...).when()
+          .post(endpoint).then().statusCode(201)} reads like natural language.
+    \item \textbf{Hamcrest / AssertJ integration} -- rich matcher library for
+          precise body validation.
+    \item \textbf{Request/Response Specifications} -- reusable objects eliminate
+          duplication of headers, base URIs, and content types.
+    \item \textbf{JsonPath / XmlPath} -- deep nested field extraction from
+          responses.
+    \item \textbf{Maven/Gradle integration} -- executes natively in CI pipelines
+          via \texttt{mvn test}.
+\end{itemize}
+
+\subsection{TestNG}
+TestNG provides test orchestration features especially valuable for integration
+and API testing:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Prioritized execution} -- \texttt{priority} attribute
+          controls the order of test methods within a class.
+    \item \textbf{Dependency declaration} -- \texttt{dependsOnMethods}
+          automatically skips a test if a prerequisite fails, preventing
+          cascading false failures.
+    \item \textbf{XML suite configuration} -- \texttt{testng.xml} groups
+          test classes, controls execution order, and includes/excludes
+          methods without touching source code.
+    \item \textbf{Lifecycle hooks} -- \texttt{@BeforeSuite} and
+          \texttt{@BeforeClass} for precise setup/teardown.
+    \item \textbf{Rich HTML/XML reporting} -- pass/fail status, duration,
+          and stack traces for every test method.
+\end{itemize}
+
+\subsection{Tool Comparison}
+\begin{table}[ht]
+\centering
+\caption{Comparison of API Testing Tools}
+\label{tab:tools}
+\begin{tabular}{@{}p{3.3cm}p{2cm}p{2cm}p{2cm}p{2.3cm}p{2cm}@{}}
+\toprule
+\textbf{Feature} & \textbf{Postman} & \textbf{Karate} & \textbf{JMeter} & \textbf{RestAssured} & \textbf{Retrofit} \\
+\midrule
+Language             & JS       & Gherkin  & XML      & Java      & Java \\
+IDE Support          & Limited  & Moderate & Limited  & Full      & Full \\
+CI/CD Friendly       & Moderate & Good     & Good     & Excellent & Moderate \\
+Dependency Chains    & Hard     & Moderate & Hard     & Easy      & Manual \\
+Rich Assertions      & Moderate & Good     & Limited  & Excellent & Manual \\
+Report Quality       & Good     & Good     & Good     & Excellent & Manual \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+RestAssured combined with TestNG was selected for this project because it
+provides the richest combination of Java-native development, expressive
+assertions, reusable specifications, and TestNG's ordered dependency-aware
+execution -- all essential for testing a complex multi-service API platform.
+
+\section{Limitations of Existing Approaches}
+Most publicly available RestAssured examples test a single service with a
+handful of endpoints. They rarely demonstrate:
+\begin{itemize}[leftmargin=*]
+    \item Multi-service end-to-end flows where output from one API call
+          (e.g., a JWT token or a newly created resource ID) feeds subsequent
+          calls across different services.
+    \item Systematic negative and boundary testing across all HTTP error codes.
+    \item Organized TestNG XML suites controlling execution order across
+          multiple test classes for a full microservices platform.
+    \item Domain-model POJO request/response objects with Lombok builders for
+          readable, maintainable test data construction.
+\end{itemize}
+This project addresses all these gaps.
+
+% ================================================================
+\chapter{ANALYSIS}
+
+\section{Overview of the Proposed System}
+The proposed system is an automated API testing framework targeting the
+E-commerce Microservices Platform through its API Gateway entry point
+(\texttt{http://localhost:8080}). All test classes extend a common
+\texttt{BaseTest} superclass that provides RestAssured helper methods and
+token management. Configuration is externalized into a
+\texttt{config.properties} file, making it straightforward to re-point the
+suite at different environments (dev, QA, staging).
+
+The framework is organized into five architectural layers:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Configuration Layer} -- \texttt{TestConfig} reads properties,
+          builds \texttt{RequestSpecification} objects, and initializes
+          RestAssured globally.
+    \item \textbf{Base Layer} -- \texttt{BaseTest} provides all HTTP helper
+          methods and utility functions.
+    \item \textbf{Model Layer} -- Lombok-annotated POJO classes for every
+          request and response payload, organized by domain sub-package.
+    \item \textbf{Test Layer} -- Nine service-specific test classes containing
+          TestNG \texttt{@Test} methods with priorities and dependencies.
+    \item \textbf{Suite Layer} -- \texttt{testng.xml} defines the master
+          execution order across all nine classes and generates per-suite
+          reports.
+\end{enumerate}
+
+\section{Software Requirements Specification (SRS)}
+
+\subsection*{3.2.1 Functional Requirements}
+
+\textbf{Framework Infrastructure}
+\begin{itemize}[leftmargin=*]
+    \item Load base URL and credentials from an external properties file.
+    \item Provide reusable \texttt{RequestSpecification} with JSON content-type,
+          base URI, and full request/response logging.
+    \item Provide an authenticated specification that injects a Bearer token
+          into the \texttt{Authorization} header.
+    \item Provide HTTP helper methods for \texttt{GET}, \texttt{POST},
+          \texttt{PUT}, and \texttt{DELETE} -- both authenticated and
+          unauthenticated variants.
+    \item Generate unique test email addresses and names to prevent inter-run
+          data collisions.
+\end{itemize}
+
+\textbf{Auth Service Tests (16 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Customer registration: success, duplicate email, invalid email,
+          empty name, short password.
+    \item Seller registration: success, duplicate email, missing company name.
+    \item Login: customer success, seller success, wrong password,
+          non-existent user, empty credentials.
+    \item \texttt{/auth/me}: with valid token, no token, invalid token.
+\end{itemize}
+
+\textbf{Customer Service Tests (14 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Profile creation: success, duplicate email, empty name, invalid
+          email, missing city, name too long.
+    \item Retrieval by ID: success, not found, invalid ID format.
+    \item Search: by keyword, no keyword, no match, by email, by city.
+\end{itemize}
+
+\textbf{Seller Service Tests (13 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Seller creation: success, duplicate email, empty name, invalid email,
+          missing company name, name too long.
+    \item Retrieval: by ID (success, not found, invalid format), list all.
+    \item Add product to seller: success, seller not found, missing product name.
+\end{itemize}
+
+\textbf{Product Service Tests (16 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Product creation: success, zero quantity, high price.
+    \item Retrieval: by public ID, by internal catalog endpoint, not found,
+          invalid format.
+    \item Search: query string, no filters, by category, by brand, by price
+          range, in-stock only, multiple filters, no match.
+\end{itemize}
+
+\textbf{Inventory Service Tests (17 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Add inventory: success, zero quantity, low stock, seller not found,
+          missing product ID.
+    \item Update inventory: success, seller not found, product not found.
+    \item Get seller inventory: success, seller not found.
+    \item Inventory summary: success, product not found.
+    \item Stock reservation: success, invalid quantity, exceeds available,
+          product not found, missing seller ID.
+\end{itemize}
+
+\textbf{Cart Service Tests (20 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Get cart: empty, customer not found.
+    \item Add to cart: success, second item, zero qty, negative qty, null
+          productId, customer not found, product not found.
+    \item Update cart item: success, zero qty, customer not found, not in cart.
+    \item Remove item: success, customer not found, product not in cart.
+    \item Clear cart: success, customer not found, already empty; verify empty
+          after clear.
+\end{itemize}
+
+\textbf{Order Service Tests (16 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Create order: success, multiple items, empty items, null customer ID,
+          null seller ID, customer not found, seller not found, product not
+          found, zero quantity.
+    \item Get order by ID: success, not found, invalid format.
+    \item List orders by customer: success, no orders, customer not found,
+          missing param.
+\end{itemize}
+
+\textbf{Customer-Order Service Tests (16 tests)}
+\begin{itemize}[leftmargin=*]
+    \item Place order via customer endpoint: success, multiple items, empty
+          items, null seller, customer not found, seller not found, product not
+          found, zero/negative quantity.
+    \item Get specific order for customer: success, customer not found, order
+          not found, wrong customer.
+    \item List all orders for customer: success, no orders, customer not found.
+\end{itemize}
+
+\textbf{End-to-End Flow Tests (14 steps)}
+\begin{itemize}[leftmargin=*]
+    \item Register customer and seller, login both, create three products,
+          view product details, view cart, place an order, view order details,
+          list all orders, verify customer profile, and clear cart.
+\end{itemize}
+
+\subsection*{3.2.2 Non-Functional Requirements}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Modularity.} Each service domain has its own test class and
+          model sub-package, fully independent of others.
+    \item \textbf{Reusability.} Common setup and helper methods are centralized
+          in \texttt{BaseTest} and \texttt{TestConfig}.
+    \item \textbf{Configurability.} Base URL is externalized in
+          \texttt{config.properties} and overridable per environment.
+    \item \textbf{Maintainability.} Lombok-builder POJOs make request
+          construction readable and easy to update when schemas change.
+    \item \textbf{Executability.} All 142 tests run via a single
+          \texttt{mvn test} command.
+    \item \textbf{Reporting.} Maven Surefire and TestNG produce both HTML and
+          XML reports automatically.
+    \item \textbf{Response Time.} The framework asserts API responses arrive
+          within 5 seconds via the response specification.
+\end{itemize}
+
+\subsection*{3.2.3 Hardware \& Software Requirements}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Machine:} 8~GB RAM, 4-core CPU (to run all 8 microservices
+          and the test runner concurrently).
+    \item \textbf{JDK:} OpenJDK / Oracle JDK~17+.
+    \item \textbf{Build Tool:} Apache Maven~3.9+.
+    \item \textbf{System Under Test:} All 8 services running with the API
+          Gateway accessible at \texttt{localhost:8080}.
+    \item \textbf{OS:} Windows / Linux / macOS.
+    \item \textbf{IDE:} IntelliJ IDEA.
+\end{itemize}
+
+% ================================================================
+\chapter{DESIGN}
+
+\section{Framework Architecture}
+Figure~\ref{fig:fwarch} illustrates the layered architecture. Test execution
+flows from the TestNG suite XML through the nine test classes, which extend
+\texttt{BaseTest}. \texttt{BaseTest} delegates configuration to
+\texttt{TestConfig}, which reads \texttt{config.properties} and constructs
+RestAssured specifications. Model POJOs are instantiated inside test methods
+and serialized to JSON by RestAssured's Jackson integration. Responses are
+validated using inline Hamcrest matchers.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=latex, font=\footnotesize,
+    layer/.style={rectangle, rounded corners, draw=blue!60, thick,
+                  fill=blue!8, minimum width=13cm, minimum height=1cm,
+                  align=center},
+    arr/.style={-{Latex[length=2mm]}, thick, blue!70}
+]
+\node[layer] (suite)  at (0, 0)    {testng.xml -- Master Suite (9 test classes, ordered execution, per-suite HTML/XML reports)};
+\node[layer] (tests)  at (0,-1.8)  {Test Layer: AuthServiceTest \quad CustomerServiceTest \quad SellerServiceTest \quad ProductServiceTest \quad InventoryServiceTest \quad CartServiceTest \quad OrderServiceTest \quad CustomerOrderServiceTest \quad E2EFlowTest};
+\node[layer] (base)   at (0,-3.6)  {BaseTest (abstract) -- doGet / doPost / doPut / doDelete [with \& without auth token] -- generateUniqueEmail / generateUniqueName};
+\node[layer] (config) at (0,-5.4)  {TestConfig -- getRequestSpec() \ getAuthenticatedRequestSpec(token) \ initRestAssured() \  config.properties};
+\node[layer] (models) at (0,-7.2)  {Model Layer -- Auth / Customer / Seller / Product / Inventory / Cart / Order POJOs with Lombok @Builder};
+\node[layer] (sut)    at (0,-9.0)  {System Under Test -- API Gateway (port 8080) $\rightarrow$ Auth / Customer / Product / Seller / Inventory / Order Microservices};
+\draw[arr] (suite)--(tests); \draw[arr](tests)--(base);
+\draw[arr] (base)--(config); \draw[arr](config)--(models);
+\draw[arr] (models.south) -- ++(0,-0.4) -- (sut.north);
+\end{tikzpicture}}
+\caption{Layered architecture of the API testing framework.}
+\label{fig:fwarch}
+\end{figure}
+
+\section{TestConfig -- Configuration Design}
+\texttt{TestConfig} is the configuration backbone of the framework. It loads
+\texttt{config.properties} in a static initializer. Two
+\texttt{RequestSpecification} factories are provided:
+
+\begin{lstlisting}[caption={TestConfig -- request specification factories}]
+public class TestConfig {
+
+    private static Properties properties;
+    private static final String CONFIG_PATH =
+        "src/test/resources/config.properties";
+
+    static { loadProperties(); }
+
+    /** Unauthenticated specification -- JSON content, full logging */
+    public static RequestSpecification getRequestSpec() {
+        return new RequestSpecBuilder()
+                .setBaseUri(getBaseUrl())
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .log(LogDetail.ALL)
+                .build();
+    }
+
+    /** Authenticated specification -- adds Bearer token header */
+    public static RequestSpecification getAuthenticatedRequestSpec(
+            String token) {
+        return new RequestSpecBuilder()
+                .setBaseUri(getBaseUrl())
+                .setContentType(ContentType.JSON)
+                .setAccept(ContentType.JSON)
+                .addHeader("Authorization", "Bearer " + token)
+                .log(LogDetail.ALL)
+                .build();
+    }
+
+    public static void initRestAssured() {
+        RestAssured.baseURI = getBaseUrl();
+        RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
+    }
+}
+\end{lstlisting}
+
+\section{BaseTest -- Helper Method Design}
+\texttt{BaseTest} is an \texttt{abstract} class extended by all nine test
+classes. \texttt{@BeforeSuite} calls \texttt{TestConfig.initRestAssured()}
+once; \texttt{@BeforeClass} rebuilds the \texttt{requestSpec} for each class.
+
+\begin{table}[ht]
+\centering
+\caption{BaseTest HTTP Helper Methods}
+\label{tab:helpers}
+\begin{tabular}{@{}p{6cm}p{7.5cm}@{}}
+\toprule
+\textbf{Method} & \textbf{Description} \\
+\midrule
+\texttt{doGet(endpoint)}                       & Unauthenticated GET \\
+\texttt{doGetWithAuth(endpoint, token)}        & Authenticated GET \\
+\texttt{doPost(endpoint, body)}                & Unauthenticated POST with JSON body \\
+\texttt{doPostWithAuth(endpoint, body, token)} & Authenticated POST \\
+\texttt{doPut(endpoint, body)}                 & Unauthenticated PUT \\
+\texttt{doPutWithAuth(endpoint, body, token)}  & Authenticated PUT \\
+\texttt{doDelete(endpoint)}                    & Unauthenticated DELETE \\
+\texttt{doDeleteWithAuth(endpoint, token)}     & Authenticated DELETE \\
+\texttt{generateUniqueEmail(prefix)}           & \texttt{prefix + millis + @test.com} \\
+\texttt{generateUniqueName(prefix)}            & \texttt{prefix\_millis} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Model Layer Design}
+Each service domain has a dedicated sub-package under
+\texttt{com.nitjsr.apitests.models.*}. Request POJOs are annotated with
+\texttt{@Data}, \texttt{@Builder}, \texttt{@NoArgsConstructor}, and
+\texttt{@AllArgsConstructor} enabling the fluent builder pattern.
+
+\begin{table}[ht]
+\centering
+\caption{Model Classes by Domain}
+\label{tab:models}
+\begin{tabular}{@{}p{3cm}p{5.5cm}p{5cm}@{}}
+\toprule
+\textbf{Package} & \textbf{Request Models} & \textbf{Response Models} \\
+\midrule
+\texttt{auth}      & CustomerRegistrationRequest, SellerRegistrationRequest, LoginRequest & AuthResponse \\
+\texttt{customer}  & CustomerRequest & CustomerResponse \\
+\texttt{seller}    & SellerRequest & SellerResponse \\
+\texttt{product}   & ProductRequest & ProductResponse \\
+\texttt{inventory} & InventoryItemRequest, StockReservationRequest & InventoryItemResponse, StockReservationResponse \\
+\texttt{cart}      & UpdateCartItemRequest & CartResponse \\
+\texttt{order}     & CreateOrderRequest, PlaceOrderRequest & OrderResponse \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{TestNG Suite Design}
+The \texttt{testng.xml} file defines the master suite with nine
+\texttt{<test>} elements, one per service domain. Each element contains
+explicit \texttt{<include>} method listings so that:
+\begin{itemize}[leftmargin=*]
+    \item Tests execute in a controlled, reproducible order.
+    \item Any subset of tests can be run by editing include elements without
+          touching source code.
+    \item Separate HTML/XML report files are generated per service suite.
+\end{itemize}
+
+\begin{lstlisting}[style=propStyle,caption={testng.xml -- suite structure (excerpt)}]
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="E-Commerce API Test Suite" verbose="2">
+
+  <test name="Authentication Service Tests">
+    <classes>
+      <class name="com.nitjsr.apitests.tests.AuthServiceTest">
+        <methods>
+          <include name="testRegisterCustomer_Success"/>
+          <include name="testRegisterCustomer_DuplicateEmail"/>
+          <!-- ... 14 more methods ... -->
+        </methods>
+      </class>
+    </classes>
+  </test>
+
+  <test name="Cart Service Tests">
+    <classes>
+      <class name="com.nitjsr.apitests.tests.CartServiceTest"/>
+    </classes>
+  </test>
+
+  <!-- ... 7 more <test> elements ... -->
+
+  <test name="End-to-End Tests">
+    <classes>
+      <class name="com.nitjsr.apitests.tests.E2EFlowTest"/>
+    </classes>
+  </test>
+</suite>
+\end{lstlisting}
+
+% ================================================================
+\chapter{IMPLEMENTATION}
+
+\section{Tools and Technology Stack}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Java 17} -- primary language (records, modern API).
+    \item \textbf{RestAssured 5.x} -- fluent HTTP testing DSL:
+          \texttt{given().spec().when().method().then().assert()}.
+    \item \textbf{TestNG 7.x} -- priorities, \texttt{dependsOnMethods},
+          \texttt{@BeforeSuite}, XML suite configuration, HTML/XML reports.
+    \item \textbf{Lombok} -- \texttt{@Builder}, \texttt{@Data},
+          \texttt{@AllArgsConstructor}, \texttt{@NoArgsConstructor} on all
+          POJO model classes.
+    \item \textbf{Hamcrest} -- \texttt{equalTo}, \texttt{notNullValue},
+          \texttt{greaterThan}, \texttt{anyOf}, \texttt{hasSize} matchers.
+    \item \textbf{Maven Surefire Plugin} -- executes TestNG during
+          \texttt{mvn test} and writes reports to
+          \texttt{target/surefire-reports/}.
+    \item \textbf{Jackson} (via RestAssured) -- POJO-to-JSON serialization and
+          JSON-to-POJO deserialization.
+\end{itemize}
+
+\section{AuthServiceTest}
+\textbf{File:} \texttt{tests/AuthServiceTest.java}\\
+\textbf{Endpoints:} \texttt{POST /auth/register/customer},
+\texttt{POST /auth/register/seller},
+\texttt{POST /auth/login},
+\texttt{GET /auth/me}
+
+The class declares \texttt{customerEmail}, \texttt{sellerEmail},
+\texttt{customerToken}, and \texttt{sellerToken} as instance fields.
+Unique emails are generated in \texttt{@BeforeClass}. Successful registration
+and login tests populate the token fields for use by higher-priority tests.
+
+\begin{lstlisting}[caption={AuthServiceTest -- successful customer registration test}]
+@Test(priority = 1,
+      description = "Register a new customer successfully")
+public void testRegisterCustomer_Success() {
+    CustomerRegistrationRequest request =
+        CustomerRegistrationRequest.builder()
+            .fullName("Test Customer")
+            .email(customerEmail)
+            .city("New York")
+            .password(testPassword)
+            .build();
+
+    Response response = doPost("/auth/register/customer", request);
+
+    response.then()
+        .statusCode(201)
+        .body("token",     notNullValue())
+        .body("tokenType", equalTo("Bearer"))
+        .body("email",     equalTo(customerEmail))
+        .body("role",      equalTo("CUSTOMER"))
+        .body("profileId", notNullValue());
+
+    customerToken = response.jsonPath().getString("token");
+    assertNotNull(customerToken, "Token should not be null");
+}
+\end{lstlisting}
+
+\begin{table}[ht]
+\centering
+\caption{AuthServiceTest -- All Test Cases}
+\label{tab:auth}
+\begin{tabular}{@{}p{0.6cm}p{6.5cm}p{3.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{P} & \textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+1  & testRegisterCustomer\_Success         & Valid customer data        & 201, JWT \\
+2  & testRegisterCustomer\_DuplicateEmail  & Duplicate email            & 400/409 \\
+3  & testRegisterCustomer\_InvalidEmail    & Malformed email            & 400 \\
+4  & testRegisterCustomer\_EmptyFullName   & Empty name                 & 400 \\
+5  & testRegisterCustomer\_ShortPassword   & Password $<6$ chars        & 400 \\
+10 & testRegisterSeller\_Success           & Valid seller data           & 201, JWT \\
+11 & testRegisterSeller\_DuplicateEmail    & Duplicate email            & 400/409 \\
+12 & testRegisterSeller\_MissingCompanyName & Empty company             & 400 \\
+20 & testLogin\_CustomerSuccess            & Correct credentials        & 200, JWT \\
+21 & testLogin\_SellerSuccess              & Correct credentials        & 200, JWT \\
+22 & testLogin\_InvalidPassword            & Wrong password             & 401 \\
+23 & testLogin\_NonExistentUser            & Unknown email              & 401/404 \\
+24 & testLogin\_EmptyCredentials           & Empty email + password     & 400 \\
+30 & testGetMe\_Success                    & Valid Bearer token         & 200, profile \\
+31 & testGetMe\_NoToken                    & No Authorization header    & 401/403 \\
+32 & testGetMe\_InvalidToken               & Corrupt JWT                & 401/403 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{CustomerServiceTest}
+\textbf{File:} \texttt{tests/CustomerServiceTest.java}\\
+\textbf{Endpoints:} \texttt{POST /customers},
+\texttt{GET /customers/\{id\}},
+\texttt{GET /customers?keyword=}
+
+A customer is created in \texttt{@BeforeClass} with a unique email. The
+returned customer ID is stored and used in retrieval and search tests.
+Negative tests cover 404 for unknown IDs, 400 for validation failures, and
+empty lists for unmatched keyword searches.
+
+\begin{table}[ht]
+\centering
+\caption{CustomerServiceTest -- All Test Cases}
+\label{tab:cust}
+\begin{tabular}{@{}p{6.5cm}p{4.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+testCreateCustomer\_Success           & Valid payload          & 201 \\
+testCreateCustomer\_DuplicateEmail    & Duplicate email        & 400/409 \\
+testCreateCustomer\_EmptyFullName     & Empty name             & 400 \\
+testCreateCustomer\_InvalidEmail      & Malformed email        & 400 \\
+testCreateCustomer\_MissingCity       & No city field          & 400 \\
+testCreateCustomer\_FullNameTooLong   & Name $>100$ chars      & 400 \\
+testGetCustomer\_Success              & Valid ID               & 200, profile \\
+testGetCustomer\_NotFound             & Unknown ID             & 404 \\
+testGetCustomer\_InvalidIdFormat      & Non-numeric ID         & 400 \\
+testSearchCustomers\_WithKeyword      & Name keyword match     & 200, list \\
+testSearchCustomers\_NoKeyword        & No query param         & 200 \\
+testSearchCustomers\_NoMatch          & Unmatched keyword      & 200, empty \\
+testSearchCustomers\_ByEmail          & Email keyword          & 200, match \\
+testSearchCustomers\_ByCity           & City keyword           & 200, match \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{SellerServiceTest}
+\textbf{File:} \texttt{tests/SellerServiceTest.java}\\
+\textbf{Endpoints:} \texttt{POST /sellers},
+\texttt{GET /sellers/\{id\}},
+\texttt{GET /sellers},
+\texttt{POST /sellers/\{id\}/products}
+
+\begin{table}[ht]
+\centering
+\caption{SellerServiceTest -- All Test Cases}
+\label{tab:seller}
+\begin{tabular}{@{}p{6.5cm}p{4.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+testCreateSeller\_Success            & Valid payload           & 201 \\
+testCreateSeller\_DuplicateEmail     & Duplicate email         & 400/409 \\
+testCreateSeller\_EmptySellerName    & Empty name              & 400 \\
+testCreateSeller\_InvalidEmail       & Malformed email         & 400 \\
+testCreateSeller\_MissingCompanyName & No company name         & 400 \\
+testCreateSeller\_SellerNameTooLong  & Name $>100$ chars       & 400 \\
+testGetSeller\_Success               & Valid ID                & 200, profile \\
+testGetSeller\_NotFound              & Unknown ID              & 404 \\
+testGetSeller\_InvalidIdFormat       & Non-numeric ID          & 400 \\
+testGetAllSellers\_Success           & List all sellers        & 200, array \\
+testAddProductToSeller\_Success      & Valid seller + product   & 200/201 \\
+testAddProductToSeller\_SellerNotFound & Unknown seller ID     & 404 \\
+testAddProductToSeller\_MissingProductName & No product name  & 400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{ProductServiceTest}
+\textbf{File:} \texttt{tests/ProductServiceTest.java}\\
+\textbf{Endpoints:} \texttt{POST /products/},
+\texttt{GET /products/\{id\}},
+\texttt{GET /products/internal/\{id\}},
+\texttt{GET /products/search}
+
+The product search endpoint supports filters for \texttt{query},
+\texttt{category}, \texttt{brand}, \texttt{minPrice}, \texttt{maxPrice}, and
+\texttt{inStock}. Tests cover each filter individually and in combination.
+The internal catalog endpoint returns a reduced \texttt{ProductCatalogDto}
+used by the Order Service for cross-service product lookups.
+
+\begin{lstlisting}[caption={ProductServiceTest -- search by price range}]
+@Test(priority = 13,
+      dependsOnMethods = "testCreateProduct_Success",
+      description = "Search products by price range")
+public void testSearchProducts_ByPriceRange() {
+    given()
+        .spec(requestSpec)
+        .queryParam("minPrice", 100)
+        .queryParam("maxPrice", 2000)
+    .when()
+        .get("/products/search")
+    .then()
+        .statusCode(200)
+        .body("products", notNullValue());
+}
+\end{lstlisting}
+
+\begin{table}[ht]
+\centering
+\caption{ProductServiceTest -- All Test Cases}
+\label{tab:prod}
+\begin{tabular}{@{}p{6.5cm}p{4.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+testCreateProduct\_Success           & Valid payload       & 200/201 \\
+testCreateProduct\_ZeroQuantity      & quantity = 0        & 200/201 \\
+testCreateProduct\_HighPrice         & Very high price     & 200/201 \\
+testGetProduct\_Success              & Valid ID            & 200, product \\
+testGetProduct\_NotFound             & Unknown ID          & 404 \\
+testGetProduct\_InvalidIdFormat      & Non-numeric ID      & 400 \\
+testGetCatalogProduct\_Success       & Internal endpoint   & 200, catalog \\
+testGetCatalogProduct\_NotFound      & Unknown ID          & 404 \\
+testSearchProducts\_WithQuery        & Name query          & 200, results \\
+testSearchProducts\_NoFilters        & No query params     & 200, results \\
+testSearchProducts\_ByCategory       & Category filter     & 200, filtered \\
+testSearchProducts\_ByBrand          & Brand filter        & 200, filtered \\
+testSearchProducts\_ByPriceRange     & minPrice / maxPrice & 200, filtered \\
+testSearchProducts\_InStockOnly      & inStock = true      & 200, filtered \\
+testSearchProducts\_MultipleFilters  & Category + brand    & 200, filtered \\
+testSearchProducts\_NoMatch          & Nonsense query      & 200, empty \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{InventoryServiceTest}
+\textbf{File:} \texttt{tests/InventoryServiceTest.java}\\
+\textbf{Endpoints:}
+\texttt{POST /sellers/\{id\}/inventory},
+\texttt{PUT /sellers/\{id\}/inventory/\{productId\}},
+\texttt{GET /sellers/\{id\}/inventory},
+\texttt{GET /inventory/products/\{productId\}/summary},
+\texttt{POST /inventory/reservations}
+
+The stock reservation test is particularly important -- it exercises the
+same cross-service workflow that occurs during real order placement (Order
+Service $\rightarrow$ Seller Service).
+
+\begin{table}[ht]
+\centering
+\caption{InventoryServiceTest -- All Test Cases}
+\label{tab:inv}
+\begin{tabular}{@{}p{6.5cm}p{4.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+testAddInventory\_Success             & Valid item         & 200/201 \\
+testAddInventory\_ZeroQuantity        & qty = 0            & 200/201 \\
+testAddInventory\_LowStock            & qty $<$ reorder    & 200/201 \\
+testAddInventory\_SellerNotFound      & Unknown seller     & 404 \\
+testAddInventory\_MissingProductId    & No productId       & 400 \\
+testUpdateInventory\_Success          & Valid update        & 200 \\
+testUpdateInventory\_SellerNotFound   & Unknown seller     & 404 \\
+testUpdateInventory\_ProductNotFound  & Not in inventory   & 404 \\
+testGetSellerInventory\_Success       & Valid seller ID    & 200, list \\
+testGetSellerInventory\_SellerNotFound & Unknown seller    & 404 \\
+testGetInventorySummary\_Success      & Valid product ID   & 200, summary \\
+testGetInventorySummary\_ProductNotFound & Unknown product & 404 \\
+testReserveStock\_Success             & Valid reservation  & 200 \\
+testReserveStock\_InvalidQuantity     & qty $\leq 0$       & 400 \\
+testReserveStock\_ExceedsAvailable    & qty $>$ stock      & 400 \\
+testReserveStock\_ProductNotFound     & Unknown product    & 404 \\
+testReserveStock\_MissingSellerId     & No sellerId field  & 400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{CartServiceTest}
+\textbf{File:} \texttt{tests/CartServiceTest.java}\\
+\textbf{Endpoints:}
+\texttt{GET /customers/\{id\}/cart},
+\texttt{POST /customers/\{id\}/cart/items},
+\texttt{PUT /customers/\{id\}/cart/items/\{productId\}},
+\texttt{DELETE /customers/\{id\}/cart/items/\{productId\}},
+\texttt{DELETE /customers/\{id\}/cart}
+
+Tests are prioritized from 1--100 so the cart state is predictable at each
+step: empty $\to$ one item $\to$ two items $\to$ item updated $\to$ item
+removed $\to$ cart cleared $\to$ empty again.
+
+\begin{lstlisting}[caption={CartServiceTest -- add first item to cart}]
+@Test(priority = 20, dependsOnMethods = "testGetCart_Empty",
+      description = "Add first product to cart successfully")
+public void testAddToCart_Success() {
+    Map<String, Object> request = new HashMap<>();
+    request.put("productId", productId);
+    request.put("quantity",  2);
+
+    doPost("/customers/" + customerId + "/cart/items", request)
+        .then()
+        .statusCode(200)
+        .body("items",              notNullValue())
+        .body("items.size()",       greaterThan(0))
+        .body("items[0].productId", equalTo(productId.intValue()))
+        .body("items[0].quantity",  equalTo(2));
+}
+\end{lstlisting}
+
+\begin{table}[ht]
+\centering
+\caption{CartServiceTest -- All Test Cases}
+\label{tab:cart}
+\begin{tabular}{@{}p{6.5cm}p{4.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+testGetCart\_Empty                   & New customer cart    & 200, empty \\
+testGetCart\_CustomerNotFound        & Unknown customer     & 404 \\
+testAddToCart\_Success               & Valid item + qty 2   & 200, item in cart \\
+testAddToCart\_SecondItem            & Add 2nd product      & 200, 2 items \\
+testAddToCart\_ZeroQuantity          & qty = 0              & 400 \\
+testAddToCart\_NegativeQuantity      & qty = $-1$           & 400 \\
+testAddToCart\_NullProductId         & No productId         & 400 \\
+testAddToCart\_CustomerNotFound      & Unknown customer     & 404 \\
+testAddToCart\_ProductNotFound       & Unknown product      & 404 \\
+testUpdateCartItem\_Success          & qty 2 $\to$ 5        & 200, updated \\
+testUpdateCartItem\_ZeroQuantity     & qty = 0              & 400 \\
+testUpdateCartItem\_CustomerNotFound & Unknown customer     & 404 \\
+testUpdateCartItem\_ProductNotInCart & Not in cart          & 404 \\
+testRemoveCartItem\_Success          & Remove valid item    & 200 \\
+testRemoveCartItem\_CustomerNotFound & Unknown customer     & 404 \\
+testRemoveCartItem\_ProductNotInCart & Not in cart          & 404 \\
+testClearCart\_Success               & Non-empty cart       & 200, empty \\
+testClearCart\_CustomerNotFound      & Unknown customer     & 404 \\
+testClearCart\_AlreadyEmpty          & Clear empty cart     & 200 \\
+testGetCart\_AfterClear              & Verify cleared       & 200, empty \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{OrderServiceTest}
+\textbf{File:} \texttt{tests/OrderServiceTest.java}\\
+\textbf{Endpoints:}
+\texttt{POST /orders},
+\texttt{GET /orders/\{id\}},
+\texttt{GET /orders?customerId=}
+
+This class tests the Order Service directly. It provisions a customer,
+seller, product, and inventory entry in \texttt{@BeforeClass}. Order
+creation tests confirm that the service correctly orchestrates lookups to
+the Product Service and Seller Service before persisting.
+
+\begin{table}[ht]
+\centering
+\caption{OrderServiceTest -- All Test Cases}
+\label{tab:order}
+\begin{tabular}{@{}p{6.5cm}p{4.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+testCreateOrder\_Success              & Single item          & 201 \\
+testCreateOrder\_MultipleItems        & Two line items       & 201 \\
+testCreateOrder\_EmptyItems           & Empty items list     & 400 \\
+testCreateOrder\_NullCustomerId       & No customerId        & 400 \\
+testCreateOrder\_NullSellerId         & No sellerId          & 400 \\
+testCreateOrder\_CustomerNotFound     & Unknown customer     & 404 \\
+testCreateOrder\_SellerNotFound       & Unknown seller       & 404 \\
+testCreateOrder\_ProductNotFound      & Unknown product      & 404 \\
+testCreateOrder\_ZeroQuantity         & qty = 0              & 400 \\
+testGetOrder\_Success                 & Valid order ID       & 200, order \\
+testGetOrder\_NotFound                & Unknown order ID     & 404 \\
+testGetOrder\_InvalidIdFormat         & Non-numeric ID       & 400 \\
+testGetOrdersByCustomer\_Success      & Valid customer       & 200, list \\
+testGetOrdersByCustomer\_NoOrders     & No orders yet        & 200, empty \\
+testGetOrdersByCustomer\_CustomerNotFound & Unknown customer & 404 \\
+testGetOrdersByCustomer\_MissingCustomerId & No param       & 400 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{CustomerOrderServiceTest}
+\textbf{File:} \texttt{tests/CustomerOrderServiceTest.java}\\
+\textbf{Endpoints:}
+\texttt{POST /customers/\{id\}/orders},
+\texttt{GET /customers/\{id\}/orders/\{orderId\}},
+\texttt{GET /customers/\{id\}/orders}
+
+This class tests the customer-facing order API, which delegates to the Order
+Service via OpenFeign internally. It verifies that the Customer Service
+correctly proxies order creation and retrieval and enforces customer ownership
+(wrong customer $\to$ 403/404).
+
+\begin{table}[ht]
+\centering
+\caption{CustomerOrderServiceTest -- All Test Cases}
+\label{tab:custord}
+\begin{tabular}{@{}p{6.5cm}p{4.5cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Method} & \textbf{Scenario} & \textbf{Expected} \\
+\midrule
+testPlaceOrder\_Success               & Valid single item     & 201 \\
+testPlaceOrder\_MultipleItems         & Two line items        & 201 \\
+testPlaceOrder\_EmptyItems            & Empty items           & 400 \\
+testPlaceOrder\_NullSellerId          & No sellerId           & 400 \\
+testPlaceOrder\_CustomerNotFound      & Unknown customer      & 404 \\
+testPlaceOrder\_SellerNotFound        & Unknown seller        & 404 \\
+testPlaceOrder\_ProductNotFound       & Unknown product       & 404 \\
+testPlaceOrder\_ZeroQuantity          & qty = 0               & 400 \\
+testPlaceOrder\_NegativeQuantity      & qty $< 0$             & 400 \\
+testGetOrder\_Success                 & Valid order ID       & 200, order \\
+testGetOrder\_CustomerNotFound        & Unknown customer      & 404 \\
+testGetOrder\_OrderNotFound           & Unknown order ID      & 404 \\
+testGetOrder\_WrongCustomer           & Wrong owner           & 403/404 \\
+testGetAllOrders\_Success             & Valid customer        & 200, list \\
+testGetAllOrders\_NoOrders            & No orders yet         & 200, empty \\
+testGetAllOrders\_CustomerNotFound    & Unknown customer      & 404 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{E2EFlowTest}
+\textbf{File:} \texttt{tests/E2EFlowTest.java}
+
+The \texttt{E2EFlowTest} simulates a complete user journey through the
+E-commerce platform in 14 ordered steps. Each step method is annotated with
+\texttt{priority} and \texttt{dependsOnMethods}, so later steps are
+automatically skipped if an earlier prerequisite fails. The test exercises
+all seven business services sequentially through the API Gateway.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=latex, font=\footnotesize,
+    step/.style={rectangle, rounded corners, draw=blue!60, thick,
+                 fill=blue!8, minimum width=3.1cm, minimum height=0.8cm,
+                 align=center},
+    arr/.style={-{Latex[length=2mm]}, thick, blue!60}
+]
+\node[step] (s1a) at (0,0)     {1a\\Register Customer};
+\node[step] (s1b) at (3.4,0)   {1b\\Register Seller};
+\node[step] (s2a) at (6.8,0)   {2a\\Customer Login};
+\node[step] (s2b) at (10.2,0)  {2b\\Seller Login};
+\node[step] (s3a) at (0,-1.9)  {3a\\Create Product 1};
+\node[step] (s3b) at (3.4,-1.9){3b\\Create Product 2};
+\node[step] (s3c) at (6.8,-1.9){3c\\Create Product 3};
+\node[step] (s5b) at (10.2,-1.9){5b\\View Product};
+\node[step] (s6c) at (0,-3.8)  {6c\\View Cart};
+\node[step] (s7)  at (3.4,-3.8){7\\Place Order};
+\node[step] (s8a) at (6.8,-3.8){8a\\View Order};
+\node[step] (s8b) at (10.2,-3.8){8b\\All Orders};
+\node[step] (s9)  at (0,-5.7)  {9\\Verify Profile};
+\node[step] (s10) at (3.4,-5.7){10\\Clear Cart};
+\draw[arr](s1a)--(s1b);\draw[arr](s1b)--(s2a);\draw[arr](s2a)--(s2b);
+\draw[arr](s2b)--++(0,-0.55)-|(s3a.north);
+\draw[arr](s3a)--(s3b);\draw[arr](s3b)--(s3c);\draw[arr](s3c)--(s5b);
+\draw[arr](s5b)--++(0,-0.55)-|(s6c.north);
+\draw[arr](s6c)--(s7);\draw[arr](s7)--(s8a);\draw[arr](s8a)--(s8b);
+\draw[arr](s8b)--++(0,-0.55)-|(s9.north);
+\draw[arr](s9)--(s10);
+\end{tikzpicture}}
+\caption{E2EFlowTest -- complete 14-step purchase journey.}
+\label{fig:e2e}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{E2EFlowTest -- Steps and Validations}
+\label{tab:e2e}
+\begin{tabular}{@{}p{0.8cm}p{4.2cm}p{4.5cm}p{4cm}@{}}
+\toprule
+\textbf{Step} & \textbf{Method} & \textbf{Action} & \textbf{Validation} \\
+\midrule
+1a & step1a\_RegisterCustomer  & POST /auth/register/customer   & 201, token stored \\
+1b & step1b\_RegisterSeller    & POST /auth/register/seller     & 201, token stored \\
+2a & step2a\_CustomerLogin     & POST /auth/login               & 200, token refreshed \\
+2b & step2b\_SellerLogin       & POST /auth/login               & 200, token refreshed \\
+3a & step3a\_CreateProduct1    & POST /products/                & 200/201, ID stored \\
+3b & step3b\_CreateProduct2    & POST /products/                & 200/201 \\
+3c & step3c\_CreateProduct3    & POST /products/                & 200/201 \\
+5b & step5b\_ViewProductDetails & GET /products/\{id\}          & 200, name and price \\
+6c & step6c\_ViewCart          & GET /customers/\{id\}/cart     & 200, cart response \\
+7  & step7\_PlaceOrder         & POST /customers/\{id\}/orders  & 201, orderId stored \\
+8a & step8a\_ViewOrderDetails  & GET /customers/\{id\}/orders/\{orderId\} & 200, status \\
+8b & step8b\_ViewAllOrders     & GET /customers/\{id\}/orders   & 200, list non-empty \\
+9  & step9\_VerifyCustomerProfile & GET /customers/\{id\}       & 200, correct email \\
+10 & step10\_ClearCart         & DELETE /customers/\{id\}/cart  & 200, empty cart \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Configuration and Execution}
+
+\subsection{config.properties}
+\begin{lstlisting}[style=propStyle, caption={src/test/resources/config.properties}]
+# API Test Configuration
+
+# Base URL for API Gateway
+base.url=http://localhost:8080
+
+# Individual Service URLs (for direct service testing)
+auth.service.url=http://localhost:8081
+customer.service.url=http://localhost:8082
+product.service.url=http://localhost:8083
+seller.service.url=http://localhost:8084
+order.service.url=http://localhost:8085
+
+# Timeouts (milliseconds)
+connection.timeout=10000
+socket.timeout=10000
+
+# Default test credentials
+test.customer.email=testcustomer@example.com
+test.customer.password=Test@123
+test.seller.email=testseller@example.com
+test.seller.password=Test@123
+\end{lstlisting}
+
+\subsection{Running the Suite}
+\begin{verbatim}
+    mvn test
+\end{verbatim}
+Maven Surefire picks up \texttt{testng.xml} in the project root, executes
+all 142 test methods, and writes results to \texttt{target/surefire-reports/}.
+
+\section{Test Results}
+
+\begin{table}[ht]
+\centering
+\caption{Test Execution Summary -- 20 April 2026}
+\label{tab:results}
+\begin{tabular}{@{}p{5.5cm}p{2.3cm}p{2.3cm}p{2.5cm}@{}}
+\toprule
+\textbf{Test Suite} & \textbf{Total} & \textbf{Passed} & \textbf{Failed/Skipped} \\
+\midrule
+Authentication Service Tests     & 16  & 16  & 0 \\
+Customer Service Tests           & 14  & 14  & 0 \\
+Seller Service Tests             & 13  & 13  & 0 \\
+Product Service Tests            & 16  & 16  & 0 \\
+Inventory Service Tests          & 17  & 17  & 0 \\
+Cart Service Tests               & 20  & 20  & 0 \\
+Order Service Tests              & 16  & 16  & 0 \\
+Customer Order Service Tests     & 16  & 16  & 0 \\
+End-to-End Tests                 & 14  & 14  & 0 \\
+\midrule
+\textbf{Total}                   & \textbf{142} & \textbf{142} & \textbf{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Key surefire report files generated:
+\begin{itemize}[leftmargin=*]
+    \item \texttt{target/surefire-reports/index.html} -- top-level TestNG index
+    \item \texttt{target/surefire-reports/emailable-report.html} -- shareable HTML summary
+    \item \texttt{target/surefire-reports/testng-results.xml} -- full machine-readable results
+    \item \texttt{target/surefire-reports/E-Commerce API Test Suite/*.html} -- per-service reports
+    \item \texttt{target/surefire-reports/junitreports/TEST-*.xml} -- JUnit-compatible XML (Jenkins/GitHub Actions compatible)
+\end{itemize}
+
+\noindent\textbf{Key findings from test execution:}
+\begin{enumerate}[leftmargin=*]
+    \item All 16 Auth Service tests passed, confirming correct JWT issuance and
+          role assignment for both customer and seller registration flows.
+    \item Cart Service tests validated the complete cart lifecycle including
+          boundary conditions for zero and negative quantities.
+    \item Inventory Service tests confirmed that stock reservation rejects
+          requests exceeding available quantity, preventing overselling.
+    \item Order Service tests verified cross-service orchestration: catalog
+          lookup from Product Service and stock reservation from Seller Service
+          both execute correctly before order persistence.
+    \item The 14-step End-to-End test confirmed that all seven business services
+          operate correctly when integrated, completing the full purchase journey
+          without a single failure.
+    \item All negative tests uniformly returned the correct HTTP error codes:
+          400 for validation failures, 401/403 for unauthorized access, 404 for
+          missing resources, and 409 for duplicate entries.
+\end{enumerate}
+
+% ================================================================
+\chapter{Conclusion and Future Work}
+
+\section{Conclusion}
+The \emph{API Testing Framework for the E-commerce Microservices Platform}
+demonstrates how a comprehensive, modular, and maintainable automated test
+suite can be built for a complex distributed backend using Java, RestAssured,
+and TestNG.
+
+The framework covers the complete API surface area of the system under test
+across nine service domains with \textbf{142 test methods}, all passing
+successfully. The design is layered and extensible: adding coverage for a new
+service requires only creating a new model sub-package and a new test class
+extending \texttt{BaseTest} -- no existing code needs modification.
+
+The 14-step end-to-end flow test validates the most complex real-world
+scenario -- a complete customer purchase journey through seven interconnected
+services -- and proves that the entire platform's service contracts are
+consistent and correctly implemented. Priority-ordered, dependency-aware
+TestNG annotations ensure that test failures are isolated to their root cause
+rather than cascading through unrelated tests.
+
+The project demonstrates the practical value of automated API regression
+testing in a microservices environment: 142 tests execute in minutes, provide
+immediate regression feedback, and serve as living documentation of the
+platform's expected API behaviour -- a core principle of modern quality
+engineering as practised at EPAM Systems.
+
+\section{Challenges Faced}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Test data isolation.} Each run must create independent data
+          to avoid inter-run collisions, addressed by embedding
+          \texttt{System.currentTimeMillis()} in all generated email addresses
+          and names.
+    \item \textbf{Cross-test state management.} The E2E test passes IDs and
+          tokens from earlier steps to later steps via instance fields and
+          \texttt{dependsOnMethods}.
+    \item \textbf{Pre-condition setup.} Cart and order tests require existing
+          customers, sellers, products, and inventory entries, managed through
+          careful \texttt{@BeforeClass} provisioning.
+    \item \textbf{Response schema accuracy.} Ensuring POJO fields match actual
+          service JSON responses required comparing each service's DTO source
+          code with test assertions.
+    \item \textbf{Error code mapping.} Identifying the exact HTTP status codes
+          for each error scenario required live service interaction before
+          writing negative test assertions.
+\end{enumerate}
+
+\section{Current Limitations}
+\begin{enumerate}[leftmargin=*]
+    \item All eight microservices must be running locally before test execution;
+          no embedded mock server or WireMock layer is in place.
+    \item The framework tests through the API Gateway only; isolated
+          service-contract (consumer-driven) testing is not implemented.
+    \item JWT tokens are not refreshed; tests will fail if a run exceeds the
+          token expiry window.
+    \item Test data created during a run is not cleaned up after execution.
+    \item No performance-level SLA assertions beyond the 5-second response
+          time ceiling are currently enforced.
+\end{enumerate}
+
+\section{Future Scope}
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{WireMock integration} for isolated service testing without
+          requiring the full platform to be running.
+    \item \textbf{Spring Cloud Contract} consumer-driven contract tests between
+          service pairs.
+    \item \textbf{Parallel execution} using TestNG's \texttt{parallel}
+          attribute for independent service suites, reducing total run time.
+    \item \textbf{Test data teardown} via \texttt{@AfterSuite} cleanup of all
+          created resources.
+    \item \textbf{Per-endpoint performance assertions} using RestAssured's
+          response-time matchers with defined SLA thresholds.
+    \item \textbf{CI/CD pipeline integration} via GitHub Actions or Jenkins,
+          spinning up services in Docker before each test run.
+    \item \textbf{Allure Reports} for richer interactive HTML reporting with
+          trend analysis across multiple runs.
+    \item \textbf{Data-driven testing} using TestNG \texttt{@DataProvider} to
+          execute the same test with multiple input sets, expanding boundary
+          coverage.
+    \item \textbf{Automatic token refresh} to handle JWT expiry gracefully in
+          long-running suites.
+\end{enumerate}
+
+%========================= BIBLIOGRAPHY =========================
+\addcontentsline{toc}{chapter}{References}
+\begin{thebibliography}{99}
+
+\bibitem{restassured} RestAssured Official Documentation.
+\url{https://rest-assured.io/}
+
+\bibitem{testng} TestNG Official Documentation.
+\url{https://testng.org/doc/documentation-main.html}
+
+\bibitem{hamcrest} Hamcrest Matchers Documentation.
+\url{http://hamcrest.org/JavaHamcrest/}
+
+\bibitem{lombok} Project Lombok.
+\url{https://projectlombok.org/}
+
+\bibitem{surefire} Maven Surefire Plugin Reference.
+\url{https://maven.apache.org/surefire/maven-surefire-plugin/}
+
+\bibitem{maven} Apache Maven Documentation.
+\url{https://maven.apache.org/guides/}
+
+\bibitem{newman2015} Sam Newman.
+\textit{Building Microservices: Designing Fine-Grained Systems}.
+O'Reilly Media, 2015.
+
+\bibitem{lewisFowler} James Lewis and Martin Fowler.
+\textit{Microservices -- a Definition of this New Architectural Term}.
+\url{https://martinfowler.com/articles/microservices.html}, 2014.
+
+\bibitem{springboot} Spring Boot Reference Documentation.
+\url{https://spring.io/projects/spring-boot}
+
+\bibitem{karate} Karate DSL Documentation.
+\url{https://karatelabs.github.io/karate/}
+
+\bibitem{postman} Postman Learning Center.
+\url{https://learning.postman.com/docs/getting-started/introduction/}
+
+\bibitem{jwt} JSON Web Token Specification (RFC 7519).
+\url{https://www.rfc-editor.org/rfc/rfc7519}
+
+\bibitem{workspace} Project source files: \texttt{testng.xml},
+\texttt{config.properties}, \texttt{BaseTest.java},
+\texttt{TestConfig.java}, all nine test classes, and all model classes
+under \texttt{src/test/java/com/nitjsr/apitests/}.
+
+\end{thebibliography}
+
+%========================= APPENDICES =========================
+\appendix
+
+\chapter{Complete List of Tested API Endpoints}
+\begin{longtable}{@{}p{4.8cm}p{2cm}p{6.8cm}@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Method} & \textbf{Description} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Endpoint} & \textbf{Method} & \textbf{Description} \\
+\midrule
+\endhead
+/auth/register/customer        & POST   & Register a new customer account \\
+/auth/register/seller          & POST   & Register a new seller account \\
+/auth/login                    & POST   & Authenticate and receive JWT \\
+/auth/me                       & GET    & Get currently authenticated user \\
+/customers                     & POST   & Create a customer profile \\
+/customers/\{id\}              & GET    & Retrieve customer by ID \\
+/customers                     & GET    & Search customers by keyword \\
+/customers/\{id\}/cart         & GET    & Get customer cart \\
+/customers/\{id\}/cart/items   & POST   & Add item to cart \\
+/customers/\{id\}/cart/items/\{productId\} & PUT & Update cart item quantity \\
+/customers/\{id\}/cart/items/\{productId\} & DELETE & Remove item from cart \\
+/customers/\{id\}/cart         & DELETE & Clear the entire cart \\
+/customers/\{id\}/orders       & POST   & Place a new order (customer-facing) \\
+/customers/\{id\}/orders       & GET    & List all orders for customer \\
+/customers/\{id\}/orders/\{orderId\} & GET & Get specific customer order \\
+/products/                     & POST   & Create a product \\
+/products/\{id\}               & GET    & Get product by ID (public) \\
+/products/internal/\{id\}      & GET    & Get product catalog data (internal) \\
+/products/search               & GET    & Search products with filters \\
+/sellers                       & POST   & Create a seller profile \\
+/sellers/\{id\}                & GET    & Get seller by ID \\
+/sellers                       & GET    & List all sellers \\
+/sellers/\{id\}/products       & POST   & Add product to seller \\
+/sellers/\{id\}/inventory      & POST   & Add inventory item \\
+/sellers/\{id\}/inventory/\{productId\} & PUT & Update inventory item \\
+/sellers/\{id\}/inventory      & GET    & Get seller inventory \\
+/inventory/products/\{id\}/summary & GET & Inventory summary for a product \\
+/inventory/reservations        & POST   & Reserve stock \\
+/orders                        & POST   & Create order (direct) \\
+/orders/\{id\}                 & GET    & Get order by ID \\
+/orders                        & GET    & List orders by customerId param \\
+\bottomrule
+\end{longtable}
+
+\chapter{Technology Stack Summary}
+\begin{itemize}[leftmargin=*]
+    \item Java~17
+    \item RestAssured~5.x
+    \item TestNG~7.x
+    \item Lombok
+    \item Hamcrest Matchers
+    \item Apache Maven~3.9+
+    \item Maven Surefire Plugin
+    \item Jackson (JSON serialization via RestAssured)
+    \item Spring Boot~3.4.4 (System Under Test)
+    \item Spring Cloud~2024.0.1 (System Under Test)
+    \item MySQL~8.x (System Under Test runtime database)
+    \item IntelliJ IDEA
+    \item Windows~11
+\end{itemize}
+
+\chapter{TestNG Suite -- Test Count by Class}
+\begin{table}[ht]
+\centering
+\caption{Test Class Summary}
+\label{tab:classcount}
+\begin{tabular}{@{}p{8cm}p{3cm}@{}}
+\toprule
+\textbf{Test Class} & \textbf{Test Count} \\
+\midrule
+AuthServiceTest            & 16 \\
+CustomerServiceTest        & 14 \\
+SellerServiceTest          & 13 \\
+ProductServiceTest         & 16 \\
+InventoryServiceTest       & 17 \\
+CartServiceTest            & 20 \\
+OrderServiceTest           & 16 \\
+CustomerOrderServiceTest   & 16 \\
+E2EFlowTest                & 14 \\
+\midrule
+\textbf{Total}             & \textbf{142} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
+
